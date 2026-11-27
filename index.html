@@ -93,7 +93,7 @@ h1{position:relative;font:700 1em/1.1 var(--hand);text-transform:uppercase;lette
     <section class="ctl">
       <div>
         <h2 class="lab" id="lp">Pace</h2>
-        <div class="sl" id="sl" role="slider" tabindex="0" aria-labelledby="lp" aria-valuemin="173" aria-valuemax="360" aria-valuenow="225" aria-valuetext="3:45 min/km">
+        <div class="sl" id="sl" role="slider" tabindex="0" aria-labelledby="lp" aria-valuemin="150" aria-valuemax="330" aria-valuenow="225" aria-valuetext="3:45 min/km">
           <svg id="gsvg" aria-hidden="true"><defs><clipPath id="gc"><rect id="gcr" x="-10" y="0" width="0" height="60"/></clipPath></defs><path id="gb" class="gb"/><path id="gf" class="gf" clip-path="url(#gc)"/></svg>
           <div class="th" id="th"><span id="tv">3:45</span></div>
         </div>
@@ -122,7 +122,7 @@ h1{position:relative;font:700 1em/1.1 var(--hand);text-transform:uppercase;lette
   const $ = id => document.getElementById(id);
   // upright track: centre, half straight (vertical), outer and inner radius
   const CX = 58, CY = 90, A = 34, RO = 54, RIN = 39;
-  const PMIN = 173, PMAX = 360;
+  const PMIN = 150, PMAX = 330;
   const SUMS = [400, 800, 1200, 1600, 2000];
   const rng = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const f2 = n => n.toFixed(2);
@@ -251,7 +251,7 @@ h1{position:relative;font:700 1em/1.1 var(--hand);text-transform:uppercase;lette
   try {
     const p = +localStorage.getItem('rz.pace');
     const s = +localStorage.getItem('rz.split');
-    if (p >= PMIN && p <= PMAX) pace = p;
+    if (p > 0) pace = Math.min(PMAX, Math.max(PMIN, Math.round(p)));
     if ([200, 400, 600, 800].includes(s)) split = s;
   } catch (e) {}
 
