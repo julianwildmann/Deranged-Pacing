@@ -2,8 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#C4441F">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Deranged Pacing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +26,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 @supports(height:100dvh){body{height:100dvh}}
 body{margin:0;color:var(--cream);font:400 17px/1.35 var(--hand);-webkit-tap-highlight-color:transparent;background:radial-gradient(90% 60% at 15% -10%,#DA5A2E,transparent 62%),radial-gradient(80% 60% at 100% 110%,#A8331A,transparent 60%),var(--bg)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='d' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .09 0 0 0 0 .03 0 0 0 -2.6 1.45'/%3E%3C/filter%3E%3Cfilter id='l' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .78 0 0 0 0 .62 0 0 0 -2.8 1.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23l)' opacity='.7'/%3E%3C/svg%3E")}
-main{position:relative;height:100%;max-width:1160px;margin:0 auto;padding:clamp(10px,2.4vw,32px) max(18px,4vw) clamp(22px,3vw,40px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(6px,2vw,24px)}
+main{position:relative;height:100%;max-width:1160px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + clamp(10px,2.4vw,32px)) max(18px,4vw,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + clamp(22px,3vw,40px)) max(18px,4vw,env(safe-area-inset-left,0px));display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(6px,2vw,24px)}
 .hd{position:relative;display:grid;place-items:center;padding:.3em 0;font-size:clamp(30px,8vw,50px)}
 .watch{display:inline-block;width:.84em;height:1.02em;margin-left:.22em;vertical-align:-.13em;overflow:visible}
 .watch path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
