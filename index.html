@@ -61,8 +61,8 @@ h1{position:relative;font:700 1em/1.1 var(--hand);text-transform:uppercase;lette
 .th span{position:relative}
 .sl.drag .th{cursor:grabbing}
 .sl:focus-visible .th{outline:2px dashed var(--cream);outline-offset:6px}
-.dist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.db{position:relative;height:50px;padding:0;border:0;background:none;color:var(--cream);font:400 18px/1 var(--hand);white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.dist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.db{position:relative;height:50px;padding:0;border:0;background:none;color:var(--cream);font:400 clamp(16px,4.4vw,18px)/1 var(--hand);white-space:nowrap;cursor:pointer;touch-action:manipulation}
 .db[data-d="400"]{font-weight:700}
 .db span{position:relative}
 .db.on{color:var(--red)}
@@ -109,6 +109,7 @@ h1{position:relative;font:700 1em/1.1 var(--hand);text-transform:uppercase;lette
         <h2 class="lab" id="ld">Distance</h2>
         <div class="dist" id="dist" role="group" aria-labelledby="ld">
           <button class="db" type="button" data-d="200"><span>200 m</span></button>
+          <button class="db" type="button" data-d="238"><span>238 m</span></button>
           <button class="db" type="button" data-d="400"><span>400 m</span></button>
           <button class="db" type="button" data-d="600"><span>600 m</span></button>
           <button class="db" type="button" data-d="800"><span>800 m</span></button>
@@ -258,7 +259,7 @@ h1{position:relative;font:700 1em/1.1 var(--hand);text-transform:uppercase;lette
     const p = +localStorage.getItem('rz.pace');
     const s = +localStorage.getItem('rz.split');
     if (p > 0) pace = Math.min(PMAX, Math.max(PMIN, Math.round(p)));
-    if ([200, 400, 600, 800].includes(s)) split = s;
+    if ([200, 238, 400, 600, 800].includes(s)) split = s;
   } catch (e) {}
 
   const pad = n => String(n).padStart(2, '0');
